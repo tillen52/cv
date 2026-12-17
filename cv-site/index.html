@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vladyslav Kataian — CV</title>
+<meta name="description" content="Personal CV of Vladyslav Kataian, student at VILNIUS TECH.">
+<style>
+  :root, [data-theme="forest"] {
+    --bg: #f4f1ea; --card: #ffffff; --ink: #1f2a24; --muted: #5d6b62;
+    --accent: #2f6b4f; --accent-soft: #dcebe2; --line: #e2ded4;
+  }
+  [data-theme="night"] {
+    --bg: #12151c; --card: #1b202b; --ink: #e9ecf2; --muted: #9aa3b5;
+    --accent: #f2c14e; --accent-soft: #2b2a22; --line: #2a3140;
+  }
+  [data-theme="ocean"] {
+    --bg: #eef3f8; --card: #ffffff; --ink: #14213d; --muted: #56627a;
+    --accent: #1d5fa8; --accent-soft: #dbe8f6; --line: #d9e1ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    transition: background .25s, color .25s;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 48px; }
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .logo { font-weight: 700; letter-spacing: .5px; }
+  .themes { display: flex; gap: 6px; }
+  .themes button {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    padding: 6px 12px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 14px;
+  }
+  .themes button[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .hero {
+    display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: center;
+    margin: 28px 0; background: var(--card); border: 1px solid var(--line);
+    border-radius: 18px; padding: 28px;
+  }
+  .photo {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 14px;
+    background: var(--accent-soft); display: block;
+  }
+  .photo-note { font-size: 12px; color: var(--muted); margin-top: 6px; text-align: center; }
+  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; margin: 0 0 6px; }
+  .role { color: var(--accent); font-weight: 600; margin: 0 0 14px; }
+  .summary { color: var(--muted); margin: 0 0 18px; }
+  .contacts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
+    border: 1px solid var(--line); border-radius: 10px; color: var(--ink);
+    text-decoration: none; background: var(--bg); font-size: 15px; cursor: pointer; font-family: inherit;
+  }
+  .chip:hover { border-color: var(--accent); }
+  .chip svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 28px; margin-bottom: 20px; }
+  h2 { margin: 0 0 14px; font-size: 22px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .filters button {
+    font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  }
+  .filters button[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .skill { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--bg); }
+  .skill.hidden { display: none; }
+  .skill b { display: block; }
+  .skill small { color: var(--muted); }
+  .bar { height: 6px; background: var(--accent-soft); border-radius: 6px; margin-top: 10px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
+  .count { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  ol.achievements { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  ol.achievements li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+  .num { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+  ol.achievements p { margin: 2px 0 0; color: var(--muted); }
+  footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 28px; }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 10px;
+    opacity: 0; transition: .25s; pointer-events: none; font-size: 15px;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (max-width: 680px) {
+    .hero { grid-template-columns: 1fr; padding: 20px; text-align: center; }
+    .photo { max-width: 240px; margin: 0 auto; }
+    .contacts { justify-content: center; }
+    section { padding: 20px; }
+  }
+</style>
+</head>
+<body data-theme="forest">
+<div class="wrap">
+  <header class="top">
+    <span class="logo">VK</span>
+    <div class="themes" role="group" aria-label="Colour theme">
+      <button data-set-theme="forest" aria-pressed="true">Forest</button>
+      <button data-set-theme="ocean" aria-pressed="false">Ocean</button>
+      <button data-set-theme="night" aria-pressed="false">Night</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <!-- TODO: replace photo.jpg with the photo taken in the lab today -->
+      <img class="photo" src="photo.jpg" alt="Vladyslav Kataian in the VILNIUS TECH computer laboratory">
+      <div class="photo-note">In the VILNIUS TECH laboratory</div>
+    </div>
+    <div>
+      <h1>Vladyslav Kataian</h1>
+      <p class="role">Student at VILNIUS TECH</p>
+      <p class="summary">
+        I like turning ideas into things people can actually use — from game prototypes in
+        Roblox Studio to spreadsheet models that help make decisions. I learn fastest by
+        building, testing and fixing, and I use AI tools as a partner, not a replacement.
+      </p>
+      <div class="contacts">
+        <button class="chip" id="copyEmail" data-email="vladkataian@gmail.com" title="Click to copy" type="button">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <span>vladkataian@gmail.com</span>
+        </button>
+        <span class="chip">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span>Vilnius, Lithuania</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="skills-title">
+    <h2 id="skills-title">Skills</h2>
+    <div class="filters" role="group" aria-label="Filter skills">
+      <button data-filter="all" aria-pressed="true">All</button>
+      <button data-filter="tech" aria-pressed="false">Technical</button>
+      <button data-filter="design" aria-pressed="false">Design</button>
+      <button data-filter="soft" aria-pressed="false">Personal</button>
+    </div>
+    <div class="skills">
+      <div class="skill" data-cat="tech"><b>Python</b><small>scripts, small games, data</small><div class="bar"><i style="width:60%"></i></div></div>
+      <div class="skill" data-cat="tech"><b>Excel modelling</b><small>cost models, sensitivity analysis</small><div class="bar"><i style="width:80%"></i></div></div>
+      <div class="skill" data-cat="tech"><b>Roblox Studio / Lua</b><small>game prototypes</small><div class="bar"><i style="width:70%"></i></div></div>
+      <div class="skill" data-cat="design"><b>AutoCAD</b><small>technical drawings</small><div class="bar"><i style="width:55%"></i></div></div>
+      <div class="skill" data-cat="tech"><b>AI-assisted development</b><small>prompting, testing, debugging</small><div class="bar"><i style="width:75%"></i></div></div>
+      <div class="skill" data-cat="soft"><b>Languages</b><small>Ukrainian, Russian, English</small><div class="bar"><i style="width:85%"></i></div></div>
+    </div>
+    <p class="count" id="skillCount" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="ach-title">
+    <h2 id="ach-title">Highlights</h2>
+    <ol class="achievements">
+      <li><span class="num">1</span><div><b>Built an original window game</b><p>“Mirror Garden” — a bee flies on its own and the player guides it with mirrors. Two difficulty levels, automated tests.</p></div></li>
+      <li><span class="num">2</span><div><b>Game projects in Roblox Studio</b><p>Designed and scripted my own Roblox game prototypes.</p></div></li>
+      <li><span class="num">3</span><div><b>Cost model with sensitivity analysis</b><p>Built a spreadsheet model to compare scenarios for a university course.</p></div></li>
+    </ol>
+  </section>
+
+  <footer>© <span id="year"></span> Vladyslav Kataian · Made with AI assistance, checked by me</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  // Theme switcher (remembers the choice)
+  const themeButtons = document.querySelectorAll("[data-set-theme]");
+  function setTheme(name) {
+    document.body.dataset.theme = name;
+    themeButtons.forEach(b => b.setAttribute("aria-pressed", b.dataset.setTheme === name));
+    try { localStorage.setItem("cv-theme", name); } catch (e) {}
+  }
+  themeButtons.forEach(b => b.addEventListener("click", () => setTheme(b.dataset.setTheme)));
+  const saved = (() => { try { return localStorage.getItem("cv-theme"); } catch (e) { return null; } })();
+  if (saved) setTheme(saved);
+
+  // Skill filter
+  const filterButtons = document.querySelectorAll("[data-filter]");
+  const skills = document.querySelectorAll(".skill");
+  const count = document.getElementById("skillCount");
+  function filter(cat) {
+    let shown = 0;
+    skills.forEach(s => {
+      const ok = cat === "all" || s.dataset.cat === cat;
+      s.classList.toggle("hidden", !ok);
+      if (ok) shown++;
+    });
+    filterButtons.forEach(b => b.setAttribute("aria-pressed", b.dataset.filter === cat));
+    count.textContent = "Showing " + shown + " of " + skills.length + " skills";
+  }
+  filterButtons.forEach(b => b.addEventListener("click", () => filter(b.dataset.filter)));
+  filter("all");
+
+  // Copy e-mail
+  const toast = document.getElementById("toast");
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add("show");
+    clearTimeout(showToast.t);
+    showToast.t = setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+  document.getElementById("copyEmail").addEventListener("click", async (e) => {
+    const email = e.currentTarget.dataset.email;
+    try {
+      await navigator.clipboard.writeText(email);
+      showToast("E-mail copied: " + email);
+    } catch (err) {
+      window.location.href = "mailto:" + email;
+    }
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

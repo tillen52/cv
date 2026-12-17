@@ -1,0 +1,5 @@
+__pycache__/
+game/build/
+game/dist/
+*.spec
+.DS_Store
